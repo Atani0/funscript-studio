@@ -1,57 +1,59 @@
-# Funscript Studio
+# ![Funscript Studio](docs/showcase/header.svg)
 
-**中文 | [English](#english)**
+<p align="center">
+  <a href="#中文">中文</a> · <a href="#english">English</a> ·
+  <a href="https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1">下载源码 / Source</a> ·
+  <a href="docs/个人版6.0操作说明.md">操作说明</a> · <a href="CHANGELOG.md">版本记录 / Changelog</a>
+</p>
 
-Funscript Studio 是一个本地优先的桌面端 funscript 编辑器与生成工具，面向视频播放、时间轴精修、感知层分析、混合生成、脚本导出和可选的 OSR2/SR6 设备预览调试。
+<p align="center">
+  在同一个窗口里播放视频、生成脚本、精修六轴曲线。视频和脚本都留在本机。<br>
+  Play a video, generate a draft and fine-tune six tracks in one desktop app. Your files stay local.
+</p>
 
-**6.0.0-personal.1** · 个人版公开预览 · [下载源码](https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1) · [版本记录](CHANGELOG.md) · [操作说明](docs/个人版6.0操作说明.md) · [媒体库与本地助手](docs/6.0媒体库与本地助手.md)
+**6.0.0-personal.1 · 仅发布源码 / Source only**　不提供安装包或 EXE。 [安装与运行](#安装与运行) · [Run from source](#installation-and-usage)
 
-**本次只发布源码，不提供 EXE、便携包或安装程序。** Windows 用户请先看[安装与运行](#安装与运行)。首次安装需联网下载开发依赖；日常启动不自动安装依赖。
+[![播放器：视频与六轴曲线共用同一个播放头 / Video and six synchronized tracks](docs/showcase/player.png)](docs/showcase/player.png)
 
-> 设备输出仅做模拟测试；位置条是命令估计，不是设备回传，软件停止不保证硬件急停。先用「仅预览」和文件副本试用。感知 JSON、缓存、批处理报告和备份可能含本地路径或画面，详见[隐私清单](docs/6.0媒体库与本地助手.md#本地隐私与导出前检查)。
+| [![按封面浏览本地目录 / Browse local folders](docs/showcase/library.png)](docs/showcase/library.png) | [![对照原稿和混合生成候选稿 / Compare a generated draft with the original](docs/showcase/candidate.png)](docs/showcase/candidate.png) | [![离线模拟设备输出 / Simulate output without hardware](docs/showcase/output.png)](docs/showcase/output.png) |
+| :---: | :---: | :---: |
+| 媒体库 · Library | 候选稿对比 · Compare drafts | 离线模拟 · Simulation |
 
-6.0 新增本地目录索引、封面与详情浏览、进度和独立视频星级、可收起到升降单轨的时间轴、播放列表及多选整理。目录按需添加，视频不复制；脚本评分与视频评分各自保存。移动、回收需要二次确认。离线助手仅查询本地索引或按明确 ID 写入新的报告目录。请先完整备份个人数据目录。
+<sub>点击截图查看原图。演示视频和脚本均为合成样例，未连接实体设备。 / Click to enlarge. Screenshots use synthetic media and scripts, with no hardware connected.</sub>
 
-- 观影 / 紧凑六轨 / 精修；整稿、单轴和片段星级与标签，按版本保存在本地。评分不自动训练。
-- 可导出不含片名与备注的汇总，或用 backend/studio_assistant.py 对指定文件执行离线复核、分析或候选生成。
-- 六轴轨道、单一媒体时钟、独立输出进程。候选只预览，采用可撤销，导出保护原稿。
-- 频谱瞬态、局部运动、分轴证据；个人收藏和整片留出验证。旧训练页在「风格 → 样本管理与备份恢复」。
-- 离线导演：模拟建议或输入 JSON、局部替换、三稿盲比。未接视频大模型或外部 API。
-- 在 Windows 上从源码启动时，默认配置根目录为 `%APPDATA%\Funscript Studio Personal 5 Dev`，与自行打包的个人版分开。升级前备份原始文件和配置，不要直接覆盖旧库。
+**作者寄语**
+
+> 自己动手，丰衣足食
 
 ## 中文
 
 ### 项目简介
 
-Funscript Studio 使用 Electron + React + TypeScript 构建桌面 UI，并通过本地 Python 后端进行音频、视频、人体动作、互动强度和镜头感知分析。它的目标是把“视频 → 自动生成脚本 → 可视化编辑 → 导出 → 可选设备预览”整合到一个本地工具里。
+Funscript Studio 从一个简单的想法开始：播放时发现动作和画面对不上，停在那一秒就能改，不必切换软件再找一遍进度。
 
-项目默认本地运行，不会自动上传视频、脚本、训练数据或生成结果。
+把视频拖进播放器，软件会自动查找同目录下的同名 funscript。已有脚本可以直接编辑；没有脚本时，可以先生成候选稿。原稿和候选稿共用同一条时间轴，方便来回对照。只有点击「采用此稿」才会修改当前脚本，采用后也可以撤销。
 
-### 主要功能
+### 在 6.0 里可以做什么
 
-- 本地视频导入与播放
-- 专业曲线时间轴编辑器
-- 播放头同步、缩放、拖动、节点编辑
-- funscript 导入与导出
-- 同目录同名脚本自动导入
-- 多轴脚本基础支持：升降、前后、左右、旋转、侧倾、俯仰
-- 快速节拍生成
-- 感知层分析
-- 混合生成 / Hybrid Generate
-- 混合模式 +3、高能模式 +2、节拍优先模式
-- 训练集导入、参数拟合、相似片段匹配
-- 质量评估指标
-- 本地 Python 后端
-- 可选 OSR2 / SR6 T-Code USB 串口输出
-- 设备轴向限位保存与指令目标估算（不是实机回传）
-- 窗口化 / 全屏静音预览镜像
-- Windows 便携预览版打包
+- **整理媒体库**：按需添加目录，浏览封面或详细信息、恢复进度、保存播放列表。索引不复制视频，批量移动或移入回收站前需要二次确认。
+- **看画面、调曲线**：在观影、紧凑六轨和精修布局间切换，或只显示升降轨。升降、前后、左右、旋转、侧倾、俯仰共用一个播放头，支持缩放、拖动和关键帧编辑。窗口化与全屏镜像不重复播放声音。
+- **生成与复核**：快速生成跟随节拍；混合生成结合音频事件与画面运动，可选混合模式 +3、高能模式 +2 或节拍优先。可以查看质量指标、替换局部片段、盲比三份候选稿，导出时默认保护原稿。离线导演使用本地规则或导入的 JSON，未接入视频大模型或外部 API。
+- **记录个人偏好**：影片和脚本分开评分。整稿、单轴和片段的星级与标签按版本保存在本地。评分不会自动训练。要导入样本、拟合参数或匹配相似片段，请打开「风格 → 样本管理与备份恢复」。
+- **模拟与输出**：无需连接设备就能检查各轴限位和命令目标。可选用独立输出进程，通过 USB 串口向 OSR2 / SR6 发送 T-Code 指令。
+
+[媒体库与本地助手](docs/6.0媒体库与本地助手.md)介绍了如何导出不含片名与备注的评分汇总，以及如何使用 `backend/studio_assistant.py` 按指定路径复核视频与脚本。查询索引不会修改媒体库；离线复核和候选生成会将结果写入新报告目录。
+
+> 设备输出仅做模拟测试；位置条是命令估计，不是设备回传，软件停止不保证硬件急停。先用「仅预览」和文件副本试用。感知 JSON、缓存、批处理报告和备份可能含本地路径或画面，详见[隐私清单](docs/6.0媒体库与本地助手.md#本地隐私与导出前检查)。
 
 ### 下载与运行
 
-- `FunscriptStudio-Source-Personal-6.0.zip`：内含源码、测试、文档和锁文件，不含运行时、私人媒体和训练数据。完整解压，在包含 `package.json` 的目录执行下方命令。
+[下载 6.0 源码](https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1)，选择 `FunscriptStudio-Source-Personal-6.0.zip`。内含源码、测试、文档和锁文件，不含运行时、私人媒体和训练数据。完整解压后，在包含 `package.json` 的目录按[安装与运行](#安装与运行)操作。首次安装需要联网下载依赖，日常启动不自动安装。
+
+Windows 从源码启动时，默认配置目录为 `%APPDATA%\Funscript Studio Personal 5 Dev`，与自行打包的个人版分开。升级前请备份原始文件和完整配置目录，不要直接覆盖旧库。
 
 ### 架构概览
+
+桌面界面使用 Electron、React 和 TypeScript。本地 Python 后端分析声音、画面运动、人体动作、互动强度和镜头变化。
 
 ```text
 Video + Audio
@@ -172,45 +174,31 @@ node --test tests/device_output_test.cjs tests/media_preview_test.cjs tests/medi
 
 ## English
 
-Funscript Studio is a local-first desktop funscript editor and generation tool for video playback, timeline editing, perception analysis, hybrid generation, script export, and optional OSR2/SR6 device preview/debugging.
+Funscript Studio started with a simple idea: if a movement looks out of sync, pause the video and fix it right there, without hunting for the same frame in another app.
 
-Current version: **6.0.0-personal.1**. [Download source](https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1) · [Changelog](CHANGELOG.md). **Source-only preview.** No EXE, installer or portable build is provided. For Windows, see [Installation and usage](#installation-and-usage). Initial setup downloads dependencies. The desktop interface is in Simplified Chinese. Browse folders, covers and details, resume playback, save a queue, rate videos separately, collapse the timeline to stroke only, and process selected files. The local CLI reads the library without editing it. Viewing, compact six-track and editing layouts. Rate scripts, axes or clips privately; export aggregate feedback without file names or notes. The offline CLI reviews paired files or generates candidates separately. Ratings never start training. Six tracks, independent output service, protected exports, opt-in preferences, and three-way blind reviews. Director uses offline rules or locally imported suggestions, not a video foundation model.
+Drop a video into the player to load matching funscript files from its folder. Edit an existing script or generate a draft. Compare the two at the same playhead position before you decide. A draft stays in preview until you accept it, and you can undo that choice.
+
+### What's in 6.0
+
+- **Media library** — Browse folders by cover or details, resume playback and save queues. The index does not copy your videos. Moving files or sending them to the recycle bin requires confirmation.
+- **Six synchronized tracks** — View stroke, surge, sway, twist, roll and pitch together, collapse to stroke only or switch to detailed keyframe editing. Zoom and scrub the timeline. Windowed and fullscreen mirrors stay muted.
+- **Generation and review** — Start with beat-based generation or combine audio events with visual motion. Try Hybrid +3, Energetic +2 or beat-matched mode. Review quality metrics, replace a section, compare three drafts blind and export without overwriting the original by default. The offline director uses local rules or imported JSON, not an external API or a video language model.
+- **Personal preferences** — Rate videos separately from scripts. Keep versioned ratings and tags for a whole script, one axis or a clip. Ratings never start training. Sample import, parameter fitting and similar-segment matching are separate tools.
+- **Output** — Check command targets and axis limits in simulation. An independent output process can optionally send T-Code to an OSR2 or SR6 over USB serial.
+
+The [local assistant guide](docs/6.0媒体库与本地助手.md) (Chinese) covers aggregate feedback exports without file names or notes. The offline CLI can query the library, review selected files and generate drafts in a separate report directory without changing the library.
 
 > Device output was tested in simulation only. Indicators are command estimates, not hardware feedback. Software stop is not a hardware emergency stop. Use preview-only mode and copies first. Perception JSON, backups, caches and batch reports may contain private paths or media.
 
-> This is an Alpha / Preview pre-release. The project is still evolving quickly. Extract and run it in a test folder first.
-
-### Overview
-
-Funscript Studio combines an Electron + React + TypeScript desktop UI with a local Python backend for audio, video, body-motion, interaction, and shot-level perception analysis. The long-term goal is to provide a local workflow for “video → generated script → visual editing → export → optional device preview”.
-
-The project is local-first by default. It does not automatically upload videos, scripts, training data, or generated outputs.
-
-### Features
-
-- Local video import and playback
-- Professional curve timeline editor
-- Playhead sync, zooming, scrubbing, keyframe editing
-- Funscript import and export
-- Same-name script auto-import from the video folder
-- Basic multi-axis support: stroke, surge, sway, twist, roll, pitch
-- Fast beat-based generation
-- Perception analysis
-- Hybrid Generate
-- Hybrid +3, Energetic +2, and beat-matched mode
-- Training dataset import, parameter fitting, and similar-segment matching
-- Quality metrics
-- Local Python backend
-- Optional OSR2 / SR6 T-Code USB serial output
-- Persistent axis limits and a live display of commanded targets, not hardware telemetry
-- Windowed / fullscreen muted preview mirror
-- Windows portable preview packaging
-
 ### Downloads
 
-- `FunscriptStudio-Source-Personal-6.0.zip`: Source, tests, documentation and lockfiles. No runtime or user data. Extract the archive and run the commands below from the folder containing `package.json`. On Windows, the development profile defaults to `%APPDATA%\Funscript Studio Personal 5 Dev`.
+[6.0.0-personal.1](https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1) is a **source-only preview** with a Simplified Chinese interface. No EXE, installer or portable build is provided. Extract `FunscriptStudio-Source-Personal-6.0.zip` into a test folder, then follow [Installation and usage](#installation-and-usage) from the directory containing `package.json`. The archive includes source, tests, documentation and lockfiles, but no runtime or user data. Initial setup downloads dependencies.
+
+On Windows, the development profile defaults to `%APPDATA%\Funscript Studio Personal 5 Dev`, separate from local packaged builds. Back up your original files and profile before upgrading.
 
 ### Architecture
+
+The desktop UI uses Electron, React and TypeScript. A local Python backend analyzes audio, visual motion, body movement, interaction intensity and shot changes. Videos, scripts and results are not automatically uploaded.
 
 ```text
 Video + Audio
@@ -229,6 +217,8 @@ Main directories:
 - `backend/perception/`: perception timeline generation
 - `backend/generation/`: event extraction, motion planning, action synthesis, and quality metrics
 - `backend/learning/`: training datasets, learned profiles, and similarity index
+- `backend/director/`: offline suggestions, frame timing and blind comparisons
+- `electron/engine/`: output process and high-resolution clock
 - `scripts/`: install, start, and portable packaging helpers
 
 ### Installation and usage

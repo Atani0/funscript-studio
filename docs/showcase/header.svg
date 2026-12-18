@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="184" viewBox="0 0 1280 184" role="img" aria-labelledby="title desc">
+  <title id="title">Funscript Studio</title>
+  <desc id="desc">A local-first desktop editor with six synchronized motion tracks.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#0c121e"/>
+      <stop offset=".52" stop-color="#101f2b"/>
+      <stop offset="1" stop-color="#15172d"/>
+    </linearGradient>
+    <linearGradient id="tile" x2=".65" y2="1">
+      <stop stop-color="#253452"/>
+      <stop offset="1" stop-color="#10192c"/>
+    </linearGradient>
+    <linearGradient id="signal" x2="1" y2=".15">
+      <stop stop-color="#72e8fb"/>
+      <stop offset="1" stop-color="#88f8bb"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H48" fill="none" stroke="#789bb6" stroke-opacity=".19"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#101f2b"/>
+      <stop offset="1" stop-color="#101f2b" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="panel"><rect width="1280" height="184" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1280" height="184" fill="url(#bg)"/>
+    <rect x="655" width="625" height="184" fill="url(#grid)"/>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round">
+      <path stroke="#67ebc5" stroke-width="3.5" d="M650 35 C710 35 718 26 739 26 S775 40 798 40 S843 23 869 23 S911 39 934 39 S981 25 1006 25 S1050 42 1074 42 S1120 22 1144 22 S1190 35 1216 35 S1267 27 1290 27"/>
+      <path stroke="#70d9d1" d="M650 56 C727 56 753 72 806 57 S911 46 938 59 S991 69 1012 57 S1061 46 1096 56 S1173 71 1221 56 S1262 47 1290 50"/>
+      <path stroke="#61c7ea" d="M650 80 C717 80 723 74 747 74 S794 83 820 83 S873 77 906 77 S943 80 963 80 S1026 86 1050 86 S1125 76 1160 76 S1200 84 1220 84 S1270 77 1295 77"/>
+      <path stroke="#79abef" d="M650 104 C744 104 764 92 827 108 S923 111 983 100 S1068 93 1123 104 S1225 117 1290 99"/>
+      <path stroke="#9c9ff5" d="M650 128 C705 127 730 124 765 124 S853 133 894 133 S1006 123 1050 123 S1130 126 1167 126 S1252 134 1290 134"/>
+      <path stroke="#c09bff" d="M650 152 C705 152 716 145 751 145 S818 159 851 159 S931 147 968 147 S1045 158 1082 158 S1160 149 1200 149 S1260 156 1290 156"/>
+    </g>
+    <g stroke="#67ebc5" fill="#102831" stroke-width="3">
+      <circle cx="798" cy="40" r="4.5"/><circle cx="869" cy="23" r="4.5"/>
+      <circle cx="934" cy="39" r="4.5"/><circle cx="1006" cy="25" r="4.5"/>
+      <circle cx="1074" cy="42" r="4.5"/><circle cx="1144" cy="22" r="4.5"/>
+      <circle cx="1216" cy="35" r="4.5"/>
+    </g>
+    <rect x="646" width="153" height="184" fill="url(#fade)"/>
+    <path d="M1040 13V171" stroke="#ff7387" stroke-width="2.5"/>
+    <path d="M1033 8h14l-7 11z" fill="#ff7387"/>
+  </g>
+  <g transform="translate(42 36) scale(.4375)">
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#tile)"/>
+    <rect x="11" y="11" width="234" height="234" rx="53" fill="none" stroke="#435676" stroke-width="6"/>
+    <path d="M45 128H211" stroke="#67839a" stroke-width="6" stroke-linecap="round" opacity=".42"/>
+    <path d="M46 171C75 171 77 80 106 80S136 176 160 176C180 176 188 115 211 115"
+          fill="none" stroke="url(#signal)" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="106" cy="80" r="11" fill="#dafff6"/>
+    <circle cx="160" cy="176" r="11" fill="#dafff6"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="178" y="95" font-size="53" letter-spacing="-1.7" font-weight="700" fill="#f4f8ff">Funscript Studio</text>
+    <text x="181" y="133" font-size="17" letter-spacing="3" font-weight="600" fill="#78e6d4">LOCAL-FIRST  /  SIX-AXIS EDITOR</text>
+  </g>
+</svg>
