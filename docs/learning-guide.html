@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funscript Studio · 本地学习操作说明</title>
+<style>
+body{margin:0;background:#f4f6f8;color:#253348;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:980px;margin:40px auto;padding:36px 48px;background:white;border:1px solid #dce4eb;border-radius:16px}h1{font-size:32px;line-height:1.35}h2{margin-top:38px;border-bottom:1px solid #dde5ec;padding-bottom:10px}h3{margin-top:24px}small{color:#64758a}.tag{color:#23685c;font-weight:700;letter-spacing:.08em}.note{padding:16px 20px;border-left:4px solid #418f81;background:#edf7f4}.warn{border-color:#bd8942;background:#fff8e9}nav{display:flex;gap:14px;flex-wrap:wrap}a{color:#286d91}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #dce4eb;text-align:left;padding:12px;vertical-align:top}th{background:#f2f5f8}code,pre{background:#eef2f6;border-radius:4px;padding:3px 6px;overflow-wrap:anywhere}pre{padding:16px;white-space:pre-wrap}li{margin:7px 0}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.steps span{flex:1;min-width:160px;border:1px solid #b9d4ce;border-radius:8px;padding:13px;text-align:center;background:#f3faf8}@media(max-width:680px){main{margin:0;padding:22px 18px}table{font-size:13px}th,td{padding:7px}}@media print{body{background:white}main{margin:0;border:0;padding:0}nav{display:none}h2,h3{break-after:avoid}tr{break-inside:avoid}}
+</style><main>
+<p class="tag">个人版 6.0 · 离线操作手册</p>
+<h1>把喜欢的脚本<br>变成自己的本地样本库</h1>
+<p>这份说明对应“本地学习工作台”。不需要你懂数据库或编程；平常使用<strong>样本库</strong>和<strong>任务进度</strong>两页即可。可以直接双击本文件，也可在软件内点击“备份与说明 → 打开中文操作说明”。</p>
+<div class="note warn"><strong>先明确这一版的能力：</strong>已经能整理样本、提取真实特征、按轴保存统计参数和相似片段，再用于“学习增强生成”。当前仍是<strong>统计基线</strong>，不是已经验证有效的深度学习模型；没有训练 GPU 模型，也不会越用越自动学习。下一阶段才做特征回归、检索改进和独立验证。先用 3–5 个优质视频小规模试用，不建议马上投入数百个长视频。</div>
+<nav><a href="#quick">第一次怎么用</a><a href="#ui">界面说明</a><a href="#samples">样本准备</a><a href="#jobs">进度与重试</a><a href="#backup">备份与恢复</a><a href="#faq">常见问题</a></nav>
+<div class="steps"><span>① 添加优质配对</span><span>② 校验与分组</span><span>③ 分析 / 训练</span><span>④ 学习增强生成</span></div>
+
+<h2 id="quick">一、第一次使用：推荐完整流程</h2>
+<ol>
+<li><strong>保留原始素材备份。</strong>把你认可的视频与对应脚本整理到一个文件夹。软件只读取这些原文件；加入库不等于复制原文件。</li>
+<li>在主界面向下找到<strong>本地学习工作台</strong>。直接用 <code>default</code> 也可以；想区分偏好，在“新样本库名称”输入 <code>舞蹈_1</code>，点击<strong>新建</strong>。名称只用中文、字母、数字、短横线、下划线，不用空格或斜杠。</li>
+<li>点击<strong>添加样本文件夹</strong>，选择整理好的文件夹，等待任务完成。子文件夹也会扫描。回到“样本库”，检查视频、脚本、方向和错误提示。</li>
+<li>确认无误后，可把个别<strong>完整视频</strong>设为“验证（留出）”。同一视频的所有轴和其他样本库里的相同内容视频会一起切换用途，不会一半训练、一半验证。其余保留“训练”。验证样本本阶段不参与拟合，也暂时没有验证评分。</li>
+<li>点击<strong>训练与建立索引</strong>。它会先校验文件、补做缺失或过期的感知分析，再按方向拟合参数和建立相似片段库。不必先手动点击“分析感知数据”。</li>
+<li>在<strong>任务进度</strong>看状态。完成后打开<strong>训练结果</strong>，应显示“已有统计基线 / 相似片段索引”。如果失败，按错误提示处理后重试；不要把失败当作已经学会。</li>
+<li>导入要生成脚本的视频，在上方<strong>混合生成器 → 学习增强生成</strong>生成。它使用工作台“当前样本库”选中的库。当前编辑器的该入口生成为升降主轴；其他轴的训练记录独立保存在库中。</li>
+<li><strong>先看曲线、比较节奏，再决定是否使用。</strong>满意后照常导出脚本。生成和训练不会自动连接或启动设备。设备试用仍需手动连接、确认限位和安全空间。</li>
+</ol>
+
+<h2 id="ui">二、四个页面和各按钮的作用</h2>
+<table><thead><tr><th>页面</th><th>常用操作</th><th>你会看到什么</th></tr></thead><tbody>
+<tr><td>样本库</td><td>添加样本文件夹、重新校验样本、分析感知数据、训练与建立索引</td><td>配对文件、方向、校验状态、训练/验证用途；每页 25 项。鼠标停在文件名上可看完整路径。</td></tr>
+<tr><td>任务进度</td><td>取消任务、重试、打开恢复的样本库</td><td>最近 30 个任务，所属样本库、当前阶段、进度和错误。展开“查看任务结果”可看数量、备份路径等细节。</td></tr>
+<tr><td>训练结果</td><td>查看统计报告</td><td>当前模型包含哪些轴、训练/验证配对数、模型版本和是否需要重训。这里的误差是训练样本内统计，不是泛化能力评分。</td></tr>
+<tr><td>备份与说明</td><td>备份当前样本库、恢复为新样本库、打开中文操作说明</td><td>备份规则、数据目录。日常不用直接打开或编辑 SQLite 文件。</td></tr>
+</tbody></table>
+<p>“移出”要点击两次确认，只从当前样本库取消登记，<strong>不会删除硬盘上的视频和脚本</strong>。修改样本、用途或重新分析后，旧模型仍保留，界面会提示需要重新训练；未完成的新任务不会覆盖旧模型。</p>
+
+<h2 id="samples">三、什么样的文件可以加入样本库</h2>
+<p>扫描按视频文件名配对脚本。举例：</p>
+<pre>我的舞蹈.mp4
+我的舞蹈.funscript         ← 升降
+我的舞蹈.surge.funscript   ← 前后
+我的舞蹈.sway.funscript    ← 左右
+我的舞蹈.twist.funscript   ← 旋转
+我的舞蹈.roll.funscript    ← 侧倾
+我的舞蹈.pitch.funscript   ← 俯仰</pre>
+<ul>
+<li>不要求六轴都有，只有升降脚本也可以。界面“一项配对”指一个视频与一个轴脚本；同一个视频六轴齐全会显示六项，不是六个不同视频。</li>
+<li>脚本必须有至少两个有效动作点、时间单位为毫秒、位置在 0–100。用能正常预览且时间对得上的原始脚本，避免视频被裁剪、变速后却仍用旧脚本。</li>
+<li>支持扫描 mp4、mkv、webm、mov、avi、m4v、flv、ts、m2ts、wmv。能否分析还取决于素材是否可被解码；“已校验”只代表文件存在、内容指纹和脚本格式通过，不等于视频已成功解码或识别人。</li>
+<li>重复导入相同视频内容、相同脚本内容和同一轴，不会增加副本。文件搬家后再次扫描新目录，会根据内容指纹更新路径。</li>
+<li>如果脚本本身修改了，请重新校验样本，再训练。重新校验会重新计算内容指纹；日常导入及训练对大小和修改时间都没变的文件可复用指纹缓存。</li>
+<li>验证分组依靠完整文件内容哈希。重新编码或裁剪过的同一视频不是相同哈希，软件不能自动识别“近似重复”；请你把这些相关版本都归到同一用途，避免泄漏。</li>
+</ul>
+<div class="note">不安装人体模型时，仍可使用光流和音频分析；不会伪造人体骨架参与训练。感知缺失值与实际测得的 0 分开保存。二次元、遮挡、局部镜头和缺失音轨都可能降低可用特征，训练结果需要人工比较。</div>
+
+<h2 id="jobs">四、进度、取消、失败和退出软件</h2>
+<ul>
+<li><strong>扫描：</strong>目录总量未知时显示活动进度，并显示正在校验的文件名。大视频首次计算指纹可能需要时间。</li>
+<li><strong>分析/训练：</strong>显示当前第几个样本及分析阶段。视觉阶段有百分比；音频阶段暂不提供逐秒百分比，进度可能停留在阶段边界一段时间，并不一定卡死。</li>
+<li><strong>取消任务：</strong>停止该任务进程及其分析子进程。已存在的成功模型不变。已完成原子保存的任务会保留成功状态，不能再当作未完成任务取消。</li>
+<li><strong>退出软件：</strong>停止后台工作，不会在关闭后继续训练。下次打开，运行中被中断的任务会标记“上次中断”，可手动重试；尚未开始的排队任务会继续排队执行。</li>
+<li><strong>重试：</strong>新建一个同类型任务。可以复用已完整落盘且版本、文件指纹匹配的感知缓存，但不是精确从中断视频的某一帧继续。</li>
+<li><strong>错误处理：</strong>坏文件、源文件变化、找不到路径、没有有效窗口会显示错误。训练不悄悄忽略失败样本；修复路径、移出问题样本或重新校验后再训练。</li>
+</ul>
+
+<h2 id="backup">五、备份、恢复与更换软件版本</h2>
+<ol>
+<li>在“当前样本库”选好要备份的库，打开“备份与说明”，点击<strong>备份当前样本库</strong>。使用一个新的 <code>.fslearn.zip</code> 文件名；为保护旧备份，不直接覆盖已存在文件。</li>
+<li>到任务进度确认“已完成”。备份包括该库的样本目录、可用感知 JSON、当前有效模型、相似片段索引和训练标签；<strong>不包括视频、完整原始脚本、全部历史模型和任务历史</strong>。</li>
+<li>另行备份原始视频和原始脚本。备份包包含本地路径及从脚本提取的训练片段，也属于私人数据，请不要随意上传。</li>
+<li>需要恢复时点击<strong>恢复为新样本库</strong>选择备份。恢复校验数据完整性，创建带“恢复”后缀的新库，<strong>不会覆盖已有库</strong>。完成后在任务卡片点击“打开恢复的样本库”。</li>
+<li>恢复后先重新校验样本。路径改变时，扫描原文件现在所在的新目录，然后校验和训练。旧版数据目录中的 <code>dataset.json</code> 在首次访问时自动迁移，原 JSON 保留；迁移后 SQLite 是权威目录，手动修改旧 JSON 不会改动当前库。</li>
+</ol>
+<p>学习数据保存在软件的用户数据目录，不在便携软件文件夹内。准确路径可在“备份与说明 → 数据保存位置与版本”查看。因此删除旧便携软件文件夹不会删除样本库。不要在软件运行时直接复制 <code>learning.sqlite3</code> 当备份，使用界面备份功能获得一致的数据快照。</p>
+
+<p>原有 <code>fslearn v2</code> 的 JSON 学习备份也可从“恢复为新样本库”选择导入。更早且标签未修正的学习包不直接使用旧模型，请重新扫描原始配对并分析训练。</p>
+<h2 id="faq">六、常见问题</h2>
+<h3>我觉得当前脚本不错，点击“学习增强生成”就会学习吗？</h3>
+<p>不会。该按钮是“使用已经学到的参数来生成”。要学习当前脚本：先导出脚本，与对应视频保持同名，再添加到样本库并重新训练。避免把大量未经检查的自动生成脚本反复喂回去，这只会放大原有缺陷。</p>
+<h3>“分析感知数据”和“训练与建立索引”要都点吗？</h3>
+<p>不必。第一次直接训练也会补分析。单独分析用于提前准备缓存、查看是否能正常分析；只有分析还不代表已训练。</p>
+<h3>为什么按钮仍显示“学习增强生成（未训练）”？</h3>
+<p>确认选对样本库、训练任务真正成功，并且该库有升降轴模型。仅有俯仰/侧倾模型时，当前升降生成入口不会启用。模型不会跨方向混用。</p>
+<h3>能同时播放视频和训练吗？</h3>
+<p>任务进程与界面分离，但两者仍会争用电脑的 CPU、磁盘和内存。第一次建议停止播放、断开设备后准备训练数据。任务默认串行执行，不会同时启动多个学习分析作业。</p>
+<h3>什么时候开始大量整理数据库比较合适？</h3>
+<p>现在可以逐步添加与校验优质素材，先用小库验证完整流程。大批量训练和效果筛选建议等下一阶段的独立验证与检索改进完成，再决定哪些特征、片段和风格真正有用。</p>
+<hr><small>6.0 · 数据库目录版本 1 / 标签版本 2.0 · 本地处理，不接入大模型 API，不自动上传素材。硬件位置条是命令位置估计，不是设备传感器实测。</small>
+</main></html>

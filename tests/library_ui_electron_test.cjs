@@ -1,0 +1,66 @@
+// Actual production React + actual authenticated Python API; synthetic local media only.
+const {app,BrowserWindow,ipcMain,session}=require('electron');
+const fs=require('node:fs');const path=require('node:path');const os=require('node:os');
+const {spawn,spawnSync}=require('node:child_process');const assert=require('node:assert/strict');
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'funscript-library-ui-'));
+app.setPath('userData',path.join(temp,'profile'));
+const root=process.env.TEST_APP_ROOT || path.resolve(__dirname,'..');
+let backend,win;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+app.whenReady().then(async()=>{
+  session.defaultSession.setPermissionRequestHandler((_w,_p,cb)=>cb(false));
+  session.defaultSession.setPermissionCheckHandler(()=>false);
+  const media=path.join(temp,'训练素材');fs.mkdirSync(media);
+  const ffmpeg=process.env.TEST_FFMPEG || require('ffmpeg-static');
+  const video=path.join(media,'中文测试.mp4');
+  const result=spawnSync(ffmpeg,['-v','error','-y','-f','lavfi','-i','testsrc2=size=160x90:rate=10','-f','lavfi','-i','sine=frequency=440:sample_rate=44100','-t','4','-c:v','libx264','-pix_fmt','yuv420p',video],{windowsHide:true});
+  assert.equal(result.status,0,String(result.stderr));
+  fs.writeFileSync(path.join(media,'中文测试.funscript'),JSON.stringify({actions:Array.from({length:8},(_,i)=>({at:i*500,pos:i%2?80:20}))}));
+  const python=process.env.TEST_PYTHON || path.resolve(root,'../../../.venv/Scripts/python.exe');
+  backend=spawn(python,[path.join(root,'backend/main.py'),'--ffmpeg',ffmpeg],{windowsHide:true,env:{...process.env,PYTHONIOENCODING:'utf-8',FUNSCRIPT_STUDIO_DATA_DIR:path.join(temp,'data')},stdio:['pipe','pipe','pipe']});
+  let stderr='';backend.stderr.on('data',x=>stderr+=x);
+  const ready=await new Promise((resolve,reject)=>{
+    let text='';const timer=setTimeout(()=>reject(Error('Backend timeout '+stderr)),30000);
+    backend.stdout.on('data',x=>{text+=x;for(const line of text.split(/\r?\n/)){try{const p=JSON.parse(line);if(p.endpoint){clearTimeout(timer);resolve(p);return;}}catch{}}});
+    backend.on('exit',code=>reject(Error('Backend exit '+code+' '+stderr)));
+  });
+  const api=async(action,payload)=>{
+    const response=await fetch(ready.endpoint+'/api/library/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Funscript-Token':ready.token},body:JSON.stringify(payload)});
+    const data=await response.json();if(!response.ok)throw Error(data.error);return data;
+  };
+  ipcMain.handle('library-test-api',(_e,a,p)=>api(a,p));
+  ipcMain.handle('library-test-folder',()=>({canceled:false,directory:media}));
+  ipcMain.handle('library-test-backup',(_e,mode,datasetName)=>api('submit',{datasetName,kind:mode,file:path.join(temp,'backup.zip')}));
+  let openedHelp=false;
+  ipcMain.handle('library-test-help',()=>{assert.ok(fs.existsSync(path.join(root,'docs/learning-guide.html')));openedHelp=true;return {ok:true};});
+  win=new BrowserWindow({show:false,width:1440,height:1100,webPreferences:{preload:path.join(__dirname,'library_ui_preload.cjs'),contextIsolation:true,nodeIntegration:false,backgroundThrottling:false,offscreen:true}});
+  const exceptions=[];win.webContents.on('console-message',(_e,level,message)=>{if(level>=3)exceptions.push(message);});
+  await win.loadFile(path.join(root,'dist/index.html'));
+  const js=code=>win.webContents.executeJavaScript(code,true);
+  const until=async(predicate,timeout=30000)=>{const end=Date.now()+timeout;while(Date.now()<end){if(await js(predicate))return;await wait(100);}throw Error('UI timeout: '+predicate);};
+  const click=async(text)=>{await until(`[...document.querySelectorAll('button')].some(x=>x.textContent===${JSON.stringify(text)} && !x.disabled)`);const ok=await js(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent===${JSON.stringify(text)});if(!b||b.disabled)return false;b.click();return true;})()`);assert.ok(ok,'enabled button: '+text);};
+  await until('document.body.textContent.includes("0 项配对")');
+  await js(`(()=>{const i=document.querySelector('[aria-label="新样本库名称"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'中文测试库');i.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+  await click('新建');await until('document.querySelector("[aria-label=当前样本库]").value==="中文测试库"');
+  await click('添加样本文件夹');await until('document.body.textContent.includes("已完成")');
+  await click('样本库');await until('document.querySelector(".library-table tbody tr")');
+  assert.ok(await js('document.querySelector(".library-table").textContent.includes("中文测试.funscript")'));
+  await click('训练与建立索引');await until('document.body.textContent.includes("训练与索引")');
+  await until('document.querySelectorAll(".library-task").length>=2 && ![...document.querySelectorAll(".library-task")].some(x=>x.textContent.includes("进行中")||x.textContent.includes("排队中"))',60000);
+  const trained=await api('catalog',{datasetName:'中文测试库'});assert.ok(trained.model,JSON.stringify(trained.tasks));
+  await click('训练结果');await until('document.body.textContent.includes("已有统计基线")');
+  await click('备份与说明');await click('打开中文操作说明');await until('document.body.textContent.includes("已打开中文操作说明")');assert.ok(openedHelp);
+  await click('备份当前样本库');await until('document.querySelectorAll(".library-task").length>=3');
+  for(let i=0;i<100&&!fs.existsSync(path.join(temp,'backup.zip'));i++)await wait(100);
+  assert.ok(fs.existsSync(path.join(temp,'backup.zip')));
+  await click('备份与说明');
+  await until('[...document.querySelectorAll("button")].some(x=>x.textContent==="恢复为新样本库" && !x.disabled)');
+  await click('恢复为新样本库');await until('[...document.querySelectorAll("button")].some(x=>x.textContent==="打开恢复的样本库")');
+  await click('打开恢复的样本库');await until('document.querySelector("[aria-label=当前样本库]").value.includes("恢复")');
+  await click('样本库');
+  await js('document.querySelector(".learning-workbench").scrollIntoView({block:"start"})');win.webContents.invalidate();await wait(600);
+  const bounds=await js(`(()=>{const p=document.querySelector('.learning-workbench').getBoundingClientRect();return {x:Math.ceil(p.x),y:Math.max(0,Math.ceil(p.y)),width:Math.floor(p.width),height:Math.min(850,Math.floor(p.height))};})()`);
+  if(process.env.TEST_SCREENSHOT)fs.writeFileSync(process.env.TEST_SCREENSHOT,(await win.webContents.capturePage(bounds)).toPNG());
+  assert.ok(!exceptions.some(x=>/Uncaught|TypeError/.test(x)),exceptions.join('\n'));
+  console.log(JSON.stringify({ok:true,checks:['中文建库','目录导入','训练进度','模型发布','备份','恢复新库','说明入口'],temp}));
+}).then(()=>finish(0)).catch(e=>{console.error(e);finish(1);});
+function finish(code){if(backend?.pid)spawnSync('taskkill.exe',['/PID',String(backend.pid),'/T','/F'],{windowsHide:true,stdio:'ignore'});app.exit(code);}

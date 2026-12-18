@@ -1,0 +1,91 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Frontend / Electron build output
+dist/
+dist-electron/
+release/
+out/
+outputs/
+work/
+tools/
+*.zip
+*.7z
+*.rar
+
+# Python build output and caches
+build/pyinstaller/
+build/**/*.toc
+build/**/*.pkg
+build/**/*.pyz
+build/**/*.html
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local config and secrets
+.env
+.env.*
+.npmrc
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.jks
+*.ovpn
+*.dmp
+*.bak
+*.sqlite*
+*.db
+*.db-*
+*.fslearn.zip
+python/
+**/data/
+covers/
+generated/
+training_datasets/
+preview-cache/
+last-project-state.json
+batch-*.json
+perception_*.json
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# User data, generated data, and media
+perception_outputs/
+backend/perception_outputs/
+*.mp4
+*.mkv
+*.webm
+*.avi
+*.mov
+*.m4v
+*.flv
+# .ts may be TypeScript; confine MPEG transport streams to media dirs.
+**/media/**/*.ts
+*.m2ts
+*.mts
+*.vob
+*.mpg
+*.mpeg
+*.wmv
+*.asf
+*.funscript

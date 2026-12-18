@@ -1,0 +1,7 @@
+# Core runtime + development + packaging dependencies.
+# opencv/numpy are required by the perception engine (frame sampling raises RuntimeError without cv2);
+# the ffmpeg fallback only covers legacy audio/scene endpoints.
+opencv-python>=4.8
+numpy>=1.24
+pytest>=8.0
+pyinstaller>=6.0

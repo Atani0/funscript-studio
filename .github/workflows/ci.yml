@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check native modules (no port access)
+        run: node -e "require('@serialport/bindings-cpp'); require('koffi')"
+
+      - name: TypeScript typecheck
+        run: pnpm run typecheck
+
+      - name: Frontend and Electron build
+        run: pnpm run build
+
+      - name: Packaging safeguards
+        run: node --test tests/package_policy_test.cjs
+
+      - name: Dependency audit
+        run: pnpm audit --prod
+        continue-on-error: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      - name: Python tests
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          $env:FFMPEG_PATH = (Resolve-Path 'node_modules/ffmpeg-static/ffmpeg.exe').Path
+          $env:TEST_WORKER_PYTHON = (Get-Command python).Source
+          python -m pytest tests
