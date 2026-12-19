@@ -33,7 +33,7 @@ def check(portable,source):
                 assert b'file://' not in page and b'onPreviewState' in page
                 assert any('/bindings-cpp/prebuilds/win32-x64/' in rel and rel.endswith('.node') for rel in paths)
             else:
-                assert {'scripts/build-preview-page.cjs','scripts/package-policy.cjs','tests/package_policy_test.cjs','.github/workflows/ci.yml'}.issubset(paths)
+                assert {'AGENTS.md','scripts/build-preview-page.cjs','scripts/package-policy.cjs','tests/package_policy_test.cjs','.github/workflows/ci.yml'}.issubset(paths)
             assert not any(name.lower().endswith(('.mp4','.funscript','.sqlite3','.db','.pyc')) for name in paths)
             assert not any('/training_datasets/' in name or '/perception_outputs/' in name for name in paths)
             assert not any(name.lower().endswith(('/ffmpeg-static/install.js','/site-packages/bin/f2py.exe',

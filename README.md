@@ -3,6 +3,7 @@
 <p align="center">
   <a href="#中文">中文</a> · <a href="#english">English</a> ·
   <a href="https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1">下载源码 / Source</a> ·
+  <a href="AGENTS.md">Agent 安装指南 / Agent setup</a> ·
   <a href="docs/个人版6.0操作说明.md">操作说明</a> · <a href="CHANGELOG.md">版本记录 / Changelog</a>
 </p>
 
@@ -46,6 +47,10 @@ Funscript Studio 从一个简单的想法开始：播放时发现动作和画面
 > 设备输出仅做模拟测试；位置条是命令估计，不是设备回传，软件停止不保证硬件急停。先用「仅预览」和文件副本试用。感知 JSON、缓存、批处理报告和备份可能含本地路径或画面，详见[隐私清单](docs/6.0媒体库与本地助手.md#本地隐私与导出前检查)。
 
 ### 下载与运行
+
+**交给本机 Agent 安装**：如果你的助手能在 Windows 电脑上运行命令，可以把下面这段话发给它。[AGENTS.md](AGENTS.md) 在仓库的 `main` 分支中，早期 6.0 发布附件不含这份指南。
+
+> 请从 https://github.com/Atani0/funscript-studio 的 main 分支获取源码，先读 AGENTS.md。检查环境，缺少系统工具时先征得我同意。安装项目依赖、编译并完成离线自检，然后帮我启动软件，告诉我下次怎么打开。不要连接实体设备或使用我的私人文件。
 
 [下载 6.0 源码](https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1)，选择 `FunscriptStudio-Source-Personal-6.0.zip`。内含源码、测试、文档和锁文件，不含运行时、私人媒体和训练数据。完整解压后，在包含 `package.json` 的目录按[安装与运行](#安装与运行)操作。首次安装需要联网下载依赖，日常启动不自动安装。
 
@@ -191,6 +196,10 @@ The [local assistant guide](docs/6.0媒体库与本地助手.md) (Chinese) cover
 > Device output was tested in simulation only. Indicators are command estimates, not hardware feedback. Software stop is not a hardware emergency stop. Use preview-only mode and copies first. Perception JSON, backups, caches and batch reports may contain private paths or media.
 
 ### Downloads
+
+**Setup with a local agent**: if your assistant can run commands on your Windows PC, send it the prompt below. [AGENTS.md](AGENTS.md) is on `main` and is not in the original 6.0 release archive.
+
+> Get the main branch of https://github.com/Atani0/funscript-studio and read AGENTS.md first. Check prerequisites and ask before installing system tools. Install project dependencies, build, run the offline smoke test, then launch the app and tell me how to reopen it. Do not connect hardware or use personal files.
 
 [6.0.0-personal.1](https://github.com/Atani0/funscript-studio/releases/tag/v6.0.0-personal.1) is a **source-only preview** with a Simplified Chinese interface. No EXE, installer or portable build is provided. Extract `FunscriptStudio-Source-Personal-6.0.zip` into a test folder, then follow [Installation and usage](#installation-and-usage) from the directory containing `package.json`. The archive includes source, tests, documentation and lockfiles, but no runtime or user data. Initial setup downloads dependencies.
 

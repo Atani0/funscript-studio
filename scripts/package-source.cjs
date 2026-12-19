@@ -17,7 +17,7 @@ const archive = path.join(outputs, `${archiveBaseName}.zip`);
 
 const directories = ['.github', 'backend', 'build', 'docs', 'electron', 'public', 'scripts', 'src', 'tests'];
 const files = [
-  '.gitignore', 'CHANGELOG.md', 'build-preview.bat', 'CONTRIBUTING.md', 'index.html', 'install.bat',
+  '.gitignore', 'AGENTS.md', 'CHANGELOG.md', 'build-preview.bat', 'CONTRIBUTING.md', 'index.html', 'install.bat',
   'install.sh', 'LICENSE', 'package.json', 'package-lock.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml',
   'README.md', 'SECURITY.md', 'start-app.bat', 'start-app.sh', 'start.bat',
   'tsconfig.app.json', 'tsconfig.json', 'tsconfig.node.json',
